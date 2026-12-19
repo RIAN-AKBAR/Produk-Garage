@@ -2,448 +2,2227 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Koleksi baju balap buatan komunitas UTARA GARAGE. Beli langsung dari katalog Roblox.">
-    <title>UTARA GARAGE — Koleksi Roblox</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>UTARA GARAGE | Cyber Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" type="image/png" href="logo.png">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background: #06040e;
+            font-family: 'Inter', sans-serif;
+            color: #f0e6ff;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== ANIMATED GRID BACKGROUND ===== */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cyber-grid .grid-line {
+            position: absolute;
+            background: rgba(120, 80, 255, 0.06);
+        }
+
+        .cyber-grid .grid-line.h {
+            width: 100%;
+            height: 1px;
+            left: 0;
+            animation: gridMoveH 20s linear infinite;
+        }
+
+        .cyber-grid .grid-line.v {
+            width: 1px;
+            height: 100%;
+            top: 0;
+            animation: gridMoveV 25s linear infinite;
+        }
+
+        @keyframes gridMoveH {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        @keyframes gridMoveV {
+            0% { transform: translateX(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(100vw); opacity: 0; }
+        }
+
+        .neon-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 8s ease-in-out infinite alternate;
+            /* parallax halus mengikuti kursor (diatur lewat JS) */
+            translate: var(--px, 0px) var(--py, 0px);
+            transition: translate 700ms cubic-bezier(.2, .6, .2, 1);
+            will-change: translate;
+        }
+
+        .neon-orb.purple {
+            width: clamp(200px, 40vw, 500px);
+            height: clamp(200px, 40vw, 500px);
+            top: -10%;
+            left: -10%;
+            background: radial-gradient(circle, rgba(160, 80, 255, 0.25), transparent 70%);
+        }
+
+        .neon-orb.blue {
+            width: clamp(150px, 30vw, 400px);
+            height: clamp(150px, 30vw, 400px);
+            bottom: -10%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(0, 180, 255, 0.15), transparent 70%);
+            animation-delay: -3s;
+        }
+
+        .neon-orb.pink {
+            width: clamp(120px, 25vw, 350px);
+            height: clamp(120px, 25vw, 350px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 50, 150, 0.1), transparent 70%);
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -40px) scale(1.2); }
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+        }
+
+        .glow-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(80, 40, 160, 0.08), transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ========================================
+           LOADING SCREEN - FIX TULISAN JELAS
+           ======================================== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            background: #06040e;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+            opacity: 1;
+            visibility: visible;
+            padding: 20px;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+        }
+
+        /* ===== RING ===== */
+        .loading-neon-ring {
+            width: min(140px, 38vw);
+            height: min(140px, 38vw);
+            margin: 0 auto 12px;
+            position: relative;
+        }
+
+        .loading-neon-ring svg {
+            width: 100%;
+            height: 100%;
+            animation: spinRing 3s linear infinite;
+        }
+
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-neon-ring .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 3;
+        }
+
+        .loading-neon-ring .ring-neon {
+            fill: none;
+            stroke: url(#neonGrad);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: fillNeon 2.5s ease-in-out forwards;
+            filter: drop-shadow(0 0 15px rgba(160, 80, 255, 0.6));
+        }
+
+        @keyframes fillNeon {
+            0% { stroke-dashoffset: 283; }
+            100% { stroke-dashoffset: 28; }
+        }
+
+        /* ===== LOGO DI TENGAH RING ===== */
+        .loading-logo-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(65px, 18vw);
+            height: min(65px, 18vw);
+            border-radius: 50%;
+            overflow: hidden;
+            background: #06040e;
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.2), inset 0 0 30px rgba(160, 80, 255, 0.05);
+            border: 2px solid rgba(160, 80, 255, 0.2);
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+
+        .loading-logo-center img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(160, 80, 255, 0.15); }
+            50% { box-shadow: 0 0 50px rgba(160, 80, 255, 0.35); }
+        }
+
+        /* ===== TULISAN UTARA GARAGE - DIPERBESAR & JELAS ===== */
+        .loading-text {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.6rem, 7vw, 2.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #a050ff, #00b8ff, #ff40a0);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: clamp(2px, 0.8vw, 6px);
+            margin: 8px 0 4px;
+            display: block;
+            width: 100%;
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: none;
+            animation: gradShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .loading-text span {
+            display: inline-block;
+            animation: neonPulse 1.5s ease-in-out infinite;
+            animation-delay: calc(0.05s * var(--i));
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; text-shadow: 0 0 30px rgba(160, 80, 255, 0.4); }
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .loading-bar-cyber {
+            width: min(250px, 65vw);
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin: 14px auto 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-cyber::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #a050ff, #00b8ff, #ff40a0, #a050ff);
+            background-size: 300% 100%;
+            animation: barShimmer 2s linear infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes barShimmer {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 300% 0%; }
+        }
+
+        .loading-progress-cyber {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #a050ff, #00b8ff);
+            border-radius: 10px;
+            animation: progressCyber 3s ease-in-out forwards;
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes progressCyber {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ===== PERSENTASE ===== */
+        .loading-percent {
+            font-size: clamp(0.7rem, 2.5vw, 1rem);
+            color: #8a78b0;
+            font-weight: 600;
+            letter-spacing: clamp(3px, 1vw, 8px);
+            font-family: 'Orbitron', monospace;
+            display: block;
+            margin-top: 6px;
+        }
+
+        /* ===== TAGLINE ===== */
+        .loading-tagline {
+            font-size: clamp(0.45rem, 1.5vw, 0.7rem);
+            color: #5a4a70;
+            margin-top: 10px;
+            letter-spacing: clamp(3px, 1vw, 8px);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========================================
+           SELURUH KONTEN LAINNYA (SAMA SEPERTI SEBELUMNYA)
+           ======================================== */
+        .top-nav {
+            background: rgba(6, 4, 14, 0.8);
+            backdrop-filter: blur(30px) saturate(1.5);
+            -webkit-backdrop-filter: blur(30px) saturate(1.5);
+            border-bottom: 1px solid rgba(160, 80, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: clamp(0.3rem, 1vh, 0.6rem) 0;
+            width: 100%;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            width: min(95%, 1280px);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: clamp(0.3rem, 1vw, 1rem);
+            padding: 0 clamp(0.5rem, 2vw, 2rem);
+        }
+
+        .nav-logo h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.8rem, 3vw, 1.3rem);
+            background: linear-gradient(135deg, #a050ff, #00b8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: clamp(1px, 0.3vw, 3px);
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(0.8rem, 2vw, 2rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: #7a6a9a;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 160ms cubic-bezier(.2,.6,.2,1);
+            position: relative;
+            font-size: clamp(0.6rem, 1.8vw, 0.85rem);
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a050ff, #00b8ff);
+            transition: width 200ms cubic-bezier(.2,.6,.2,1);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(160, 80, 255, 0.3);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #d4c0ff;
+            text-shadow: 0 0 20px rgba(160, 80, 255, 0.2);
+        }
+
+        .nav-search {
+            display: flex;
+            gap: clamp(0.3rem, 0.8vw, 0.8rem);
+            flex-wrap: wrap;
+            justify-content: center;
+            flex: 1 1 auto;
+            min-width: clamp(150px, 30vw, 250px);
+            max-width: 100%;
+        }
+
+        .nav-search input {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(160, 80, 255, 0.12);
+            border-radius: 60px;
+            padding: clamp(0.4rem, 1vh, 0.6rem) clamp(0.8rem, 2vw, 1.2rem);
+            color: #d4c0ff;
+            outline: none;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            width: clamp(100px, 25vw, 200px);
+            min-width: 80px;
+            font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+            font-family: 'Inter', sans-serif;
+            flex: 1;
+        }
+
+        .nav-search input::placeholder {
+            color: #4a3a60;
+            font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+        }
+
+        .nav-search input:focus {
+            border-color: rgba(160, 80, 255, 0.4);
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-search button {
+            background: linear-gradient(135deg, #7a40c0, #4a2090);
+            border: none;
+            border-radius: 60px;
+            padding: clamp(0.4rem, 1vh, 0.6rem) clamp(0.8rem, 2vw, 1.2rem);
+            color: white;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+            font-family: 'Orbitron', monospace;
+            font-weight: 500;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            white-space: nowrap;
+        }
+
+        .nav-search button:hover {
+            background: linear-gradient(135deg, #9a60e0, #6a40b0);
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        .nav-search button i {
+            font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+        }
+
+        .container {
+            max-width: 1280px;
+            width: min(95%, 1280px);
+            margin: 0 auto;
+            padding: clamp(0.5rem, 2vh, 2rem) clamp(0.5rem, 2vw, 2rem);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: clamp(0.3rem, 1vh, 0.8rem);
+            padding: clamp(1rem, 4vh, 2.5rem) 0 clamp(0.8rem, 2vh, 1.5rem);
+            border-bottom: 1px solid rgba(160, 80, 255, 0.06);
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.8rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #a050ff, #00b8ff, #ff40a0);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: clamp(2px, 0.5vw, 5px);
+            animation: gradShift 4s ease-in-out infinite;
+            position: relative;
+            line-height: 1.1;
+        }
+
+        .logo h1::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(40px, 10vw, 80px);
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a050ff, #00b8ff, transparent);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(160, 80, 255, 0.2);
+        }
+
+        .logo p {
+            font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+            color: #4a3a60;
+            letter-spacing: clamp(4px, 1vw, 8px);
+            font-weight: 300;
+            margin-top: clamp(0.4rem, 1vh, 0.8rem);
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            background: rgba(160, 80, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: clamp(0.2rem, 0.5vh, 0.4rem) clamp(0.8rem, 2vw, 1.5rem);
+            border-radius: 60px;
+            font-size: clamp(0.45rem, 1.2vw, 0.7rem);
+            color: #8a78b0;
+            border: 1px solid rgba(160, 80, 255, 0.08);
+            display: inline-block;
+            letter-spacing: clamp(2px, 0.5vw, 4px);
+            font-weight: 300;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .tagline i {
+            color: #a050ff;
+            margin: 0 clamp(3px, 0.5vw, 8px);
+        }
+
+        .hero {
+            background:
+                radial-gradient(ellipse 80% 120% at 20% -10%, rgba(160, 80, 255, 0.14), transparent 55%),
+                radial-gradient(ellipse 70% 100% at 95% 110%, rgba(0, 184, 255, 0.07), transparent 55%),
+                rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(24px, 4vw, 40px);
+            padding: clamp(1.2rem, 4vh, 3.5rem) clamp(0.8rem, 3vw, 2.5rem);
+            margin: clamp(1rem, 3vh, 2.5rem) 0;
+            text-align: center;
+            border: 1px solid rgba(160, 80, 255, 0.16);
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                        0 30px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Garis cahaya tipis yang menyapu tepi atas kartu hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            width: 45%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(192, 140, 255, 0.9), transparent);
+            animation: edgeSweep 6s ease-in-out infinite;
+        }
+
+        @keyframes edgeSweep {
+            0%, 100% { left: -20%; opacity: 0; }
+            40%      { opacity: 1; }
+            60%      { left: 75%; opacity: 0; }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(160, 80, 255, 0.06), transparent 60%);
+            animation: heroPulse 6s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes heroPulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero h2 {
+            font-size: clamp(1rem, 4vw, 2.4rem);
+            font-family: 'Orbitron', monospace;
+            color: #d4c0ff;
+            position: relative;
+            z-index: 2;
+            letter-spacing: clamp(1px, 0.3vw, 3px);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #6a5a88;
+            margin-top: clamp(0.3rem, 1vh, 0.6rem);
+            font-size: clamp(0.55rem, 1.8vw, 0.9rem);
+            font-weight: 300;
+            letter-spacing: clamp(2px, 0.5vw, 4px);
+            position: relative;
+            z-index: 2;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .filter-group {
+            display: flex;
+            gap: clamp(0.3rem, 0.8vw, 0.8rem);
+            margin: clamp(1rem, 3vh, 2rem) 0 clamp(1.5rem, 4vh, 2.5rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(160, 80, 255, 0.08);
+            padding: clamp(0.3rem, 0.8vh, 0.6rem) clamp(0.8rem, 2vw, 1.5rem);
+            border-radius: 60px;
+            color: #7a6a9a;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            font-weight: 500;
+            font-size: clamp(0.5rem, 1.2vw, 0.8rem);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background: rgba(160, 80, 255, 0.08);
+            border-color: rgba(160, 80, 255, 0.2);
+            color: #d4c0ff;
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.05);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #7a40c0, #4a2090);
+            border-color: rgba(160, 80, 255, 0.3);
+            color: white;
+            box-shadow: 0 0 30px rgba(160, 80, 255, 0.15);
+        }
+
+        .section-title {
+            font-size: clamp(0.9rem, 3.5vw, 1.8rem);
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            color: #d4c0ff;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            letter-spacing: clamp(2px, 0.5vw, 4px);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .section-title::before {
+            content: '◆';
+            margin-right: clamp(8px, 1.5vw, 16px);
+            color: #a050ff;
+            font-size: clamp(0.5rem, 1.5vw, 0.9rem);
+        }
+
+        .section-title::after {
+            content: '◆';
+            margin-left: clamp(8px, 1.5vw, 16px);
+            color: #a050ff;
+            font-size: clamp(0.5rem, 1.5vw, 0.9rem);
+            text-shadow: 0 0 12px rgba(160, 80, 255, 0.8);
+        }
+
+        .section-title::before {
+            text-shadow: 0 0 12px rgba(160, 80, 255, 0.8);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: clamp(1rem, 2vw, 2rem);
+            margin: clamp(1rem, 3vh, 2.5rem) 0;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(18px, 2vw, 24px);
+            padding: clamp(0.7rem, 1.2vw, 1.1rem);
+            border: 1px solid rgba(160, 80, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transition: transform 200ms cubic-bezier(.2,.6,.2,1),
+                        border-color 200ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 200ms cubic-bezier(.2,.6,.2,1),
+                        background 200ms cubic-bezier(.2,.6,.2,1);
+            animation: fadeInUp 0.6s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(160, 80, 255, 0.45);
+            background: rgba(160, 80, 255, 0.06);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 34px rgba(160, 80, 255, 0.16);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: clamp(14px, 1.6vw, 18px);
+            overflow: hidden;
+            margin-bottom: clamp(0.6rem, 1vw, 0.9rem);
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 420ms cubic-bezier(.2,.6,.2,1), filter 420ms cubic-bezier(.2,.6,.2,1);
+        }
+
+        /* Kilau menyapu ke kanan saat kartu di-hover */
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -70%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transform: skewX(-18deg);
+            opacity: 0;
+            transition: left 520ms cubic-bezier(.2,.6,.2,1), opacity 180ms ease;
+            pointer-events: none;
+        }
+
+        .product-card:hover .product-img::after {
+            left: 125%;
+            opacity: 1;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+            filter: saturate(1.1);
+        }
+
+        /* Label kategori + nomor urut */
+        .product-tag {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.42rem, 0.9vw, 0.56rem);
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            text-transform: uppercase;
+            color: #7a6a9a;
+            margin-bottom: clamp(0.3rem, 0.6vh, 0.5rem);
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-tag b {
+            color: #a050ff;
+            font-weight: 600;
+        }
+
+        .product-card h3 {
+            font-size: clamp(0.68rem, 1.4vw, 0.88rem);
+            margin: 0 0 clamp(0.2rem, 0.5vh, 0.4rem);
+            color: #efe9ff;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+            line-height: 1.35;
+        }
+
+        .product-desc {
+            font-size: clamp(0.55rem, 1vw, 0.7rem);
+            color: #9488b5;
+            margin-bottom: clamp(0.6rem, 1vw, 0.9rem);
+            line-height: 1.55;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #7a40c0, #4a2090);
+            border: 1px solid rgba(160, 80, 255, 0.35);
+            padding: clamp(0.4rem, 1vh, 0.7rem) clamp(0.6rem, 1.5vw, 1rem);
+            width: 100%;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(4px, 0.5vw, 10px);
+            font-size: clamp(0.55rem, 1.1vw, 0.72rem);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 6px 18px rgba(160, 80, 255, 0.18);
+        }
+
+        .btn-buy i {
+            transition: transform 180ms cubic-bezier(.2,.6,.2,1);
+            font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #9a60e0, #6a40b0);
+            border-color: rgba(160, 80, 255, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(160, 80, 255, 0.32);
+        }
+
+        .btn-buy:hover i {
+            transform: translateX(4px);
+        }
+
+        .donation-section {
+            margin: clamp(1.5rem, 5vh, 3.5rem) 0;
+            text-align: center;
+        }
+
+        .donation-wrapper {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(22px, 3vw, 30px);
+            border: 1px solid rgba(160, 80, 255, 0.14);
+            padding: clamp(1.2rem, 4vw, 2.8rem) clamp(0.8rem, 3vw, 2.5rem);
+            transition: border-color 200ms cubic-bezier(.2,.6,.2,1),
+                        transform 200ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 200ms cubic-bezier(.2,.6,.2,1);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Sapuan cahaya ungu yang bergerak pelan di dalam kartu */
+        .donation-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -30%;
+            width: 60%;
+            height: 220%;
+            background: linear-gradient(100deg, transparent, rgba(160, 80, 255, 0.09), transparent);
+            transform: skewX(-14deg);
+            animation: sheen 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sheen {
+            0%, 100% { left: -40%; opacity: 0; }
+            45%      { opacity: 1; }
+            55%      { left: 110%; opacity: 0; }
+        }
+
+        .donation-wrapper:hover {
+            border-color: rgba(160, 80, 255, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35), 0 0 34px rgba(160, 80, 255, 0.14);
+        }
+
+        .donation-header {
+            text-align: center;
+            margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+            position: relative;
+            z-index: 2;
+        }
+
+        .donation-icon {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            background: linear-gradient(135deg, #a050ff, #00b8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            animation: neonFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes neonFloat {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0px rgba(160, 80, 255, 0)); }
+            50% { transform: translateY(-6px); filter: drop-shadow(0 0 20px rgba(160, 80, 255, 0.2)); }
+        }
+
+        .donation-header h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.9rem, 3.5vw, 1.8rem);
+            background: linear-gradient(135deg, #d4c0ff, #a050ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: clamp(0.2rem, 0.5vh, 0.5rem) 0;
+            letter-spacing: clamp(1px, 0.3vw, 3px);
+            line-height: 1.2;
+        }
+
+        .donation-sub span {
+            background: rgba(160, 80, 255, 0.06);
+            padding: clamp(2px, 0.3vh, 5px) clamp(8px, 1.5vw, 14px);
+            border-radius: 40px;
+            font-size: clamp(0.45rem, 1vw, 0.65rem);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: inline-block;
+            margin: clamp(2px, 0.3vw, 6px);
+            color: #7a6a9a;
+            border: 1px solid rgba(160, 80, 255, 0.06);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            text-transform: uppercase;
+        }
+
+        .btn-donate-sociabuzz {
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(8px, 1vw, 14px);
+            font-size: clamp(0.6rem, 2vw, 0.95rem);
+            background: linear-gradient(135deg, #7a40c0, #4a2090);
+            border: none;
+            padding: clamp(0.6rem, 1.5vh, 1rem) clamp(1.2rem, 3vw, 2.5rem);
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(.2,.6,.2,1);
+            box-shadow: 0 10px 30px rgba(160, 80, 255, 0.15);
+            text-decoration: none;
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-donate-sociabuzz i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-donate-sociabuzz:hover {
+            background: linear-gradient(135deg, #9a60e0, #6a40b0);
+            transform: scale(1.03) translateY(-3px);
+            box-shadow: 0 20px 40px rgba(160, 80, 255, 0.25);
+        }
+
+        .btn-donate-sociabuzz:hover i {
+            transform: scale(1.1);
+        }
+
+        .donation-note {
+            font-size: clamp(0.45rem, 1vw, 0.6rem);
+            color: #4a3a60;
+            margin-top: clamp(0.6rem, 1.5vh, 1.2rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(6px, 1vw, 14px);
+            flex-wrap: wrap;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            text-transform: uppercase;
+        }
+
+        .donation-note i {
+            color: #6a5a88;
+        }
+
+        .action-block {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(28px, 4vw, 40px);
+            padding: clamp(1.2rem, 4vw, 2.8rem) clamp(0.8rem, 3vw, 2.5rem);
+            margin: clamp(1rem, 3vh, 2.5rem) 0;
+            border: 1px solid rgba(160, 80, 255, 0.06);
+            text-align: center;
+            transition: all 200ms cubic-bezier(.2,.6,.2,1);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-block:hover {
+            border-color: rgba(160, 80, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-logo {
+            width: clamp(50px, 12vw, 80px);
+            height: clamp(50px, 12vw, 80px);
+            margin: 0 auto clamp(0.5rem, 1.5vh, 1rem);
+            animation: floatNeon 3s ease-in-out infinite;
+        }
+
+        .action-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(160, 80, 255, 0.15));
+        }
+
+        @keyframes floatNeon {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 10px rgba(160, 80, 255, 0.1)); }
+            50% { transform: translateY(-6px); filter: drop-shadow(0 0 30px rgba(160, 80, 255, 0.2)); }
+        }
+
+        .action-block h2 {
+            font-family: 'Orbitron', monospace;
+            color: #d4c0ff;
+            font-size: clamp(0.9rem, 3.5vw, 1.6rem);
+            margin-bottom: clamp(0.3rem, 0.8vh, 0.6rem);
+            letter-spacing: clamp(1px, 0.3vw, 3px);
+            line-height: 1.2;
+        }
+
+        .action-block p {
+            color: #6a5a88;
+            margin-bottom: clamp(0.6rem, 1.5vh, 1.2rem);
+            font-size: clamp(0.6rem, 1.8vw, 0.85rem);
+            font-weight: 300;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+        }
+
+        .btn-member {
+            padding: clamp(0.5rem, 1.2vh, 0.8rem) clamp(1.2rem, 3vw, 2.2rem);
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(6px, 0.8vw, 12px);
+            font-size: clamp(0.6rem, 2vw, 0.95rem);
+            cursor: pointer;
+            border: none;
+            color: white;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #5865F2, #4752C4);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.15);
+        }
+
+        .btn-member:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(88, 101, 242, 0.25);
+        }
+
+        .btn-member i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-member:hover i {
+            transform: scale(1.1);
+        }
+
+        .info-buttons {
+            display: flex;
+            justify-content: center;
+            gap: clamp(0.8rem, 2vw, 1.8rem);
+            margin: clamp(1rem, 3vh, 2.5rem) 0;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(18px, 2.5vw, 26px);
+            padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem);
+            text-align: center;
+            border: 1px solid rgba(160, 80, 255, 0.12);
+            transition: transform 200ms cubic-bezier(.2,.6,.2,1),
+                        border-color 200ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 200ms cubic-bezier(.2,.6,.2,1),
+                        background 200ms cubic-bezier(.2,.6,.2,1);
+            flex: 1 1 clamp(150px, 20vw, 280px);
+            min-width: 140px;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(160, 80, 255, 0.42);
+            background: rgba(160, 80, 255, 0.06);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4), 0 0 30px rgba(160, 80, 255, 0.14);
+        }
+
+        /* Ikon duduk di dalam kotak berbingkai, bukan teks gradasi polos */
+        .info-icon {
+            width: clamp(46px, 8vw, 58px);
+            height: clamp(46px, 8vw, 58px);
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: rgba(160, 80, 255, 0.1);
+            border: 1px solid rgba(160, 80, 255, 0.3);
+            color: #c9a8ff;
+            font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+            margin-bottom: clamp(0.5rem, 1.2vh, 0.9rem);
+            transition: transform 200ms cubic-bezier(.2,.6,.2,1),
+                        background 200ms cubic-bezier(.2,.6,.2,1),
+                        border-color 200ms cubic-bezier(.2,.6,.2,1);
+        }
+
+        .info-card:hover .info-icon {
+            background: rgba(160, 80, 255, 0.2);
+            border-color: rgba(160, 80, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .info-card h3 {
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            color: #d4c0ff;
+            margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);
+            font-weight: 600;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+        }
+
+        .info-card p {
+            font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+            color: #6a5a88;
+            margin-bottom: clamp(0.5rem, 1vh, 1rem);
+            font-weight: 300;
+        }
+
+        .btn-info {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(160, 80, 255, 0.08);
+            padding: clamp(0.4rem, 1vh, 0.6rem) clamp(0.8rem, 2vw, 1.4rem);
+            border-radius: 60px;
+            color: #8a78b0;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(4px, 0.5vw, 8px);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 500;
+            letter-spacing: clamp(0.5px, 0.2vw, 1.5px);
+            text-transform: uppercase;
+        }
+
+        .btn-info:hover {
+            background: rgba(160, 80, 255, 0.08);
+            border-color: rgba(160, 80, 255, 0.15);
+            color: #d4c0ff;
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-info i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-info:hover i {
+            transform: translateX(4px);
+        }
+
+        .tutorial-box {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(20px, 3vw, 28px);
+            padding: clamp(1rem, 3vw, 2rem);
+            margin: clamp(1rem, 3vh, 2.5rem) 0;
+            border: 1px solid rgba(160, 80, 255, 0.12);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: border-color 180ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 180ms cubic-bezier(.2,.6,.2,1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .tutorial-box:hover {
+            border-color: rgba(160, 80, 255, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                        0 18px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1.2rem);
+            margin: clamp(0.8rem, 2vh, 1.8rem) 0;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.025);
+            border-radius: clamp(14px, 2vw, 18px);
+            padding: clamp(0.6rem, 1.2vw, 1rem);
+            text-align: center;
+            transition: transform 180ms cubic-bezier(.2,.6,.2,1),
+                        background 180ms cubic-bezier(.2,.6,.2,1),
+                        border-color 180ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 180ms cubic-bezier(.2,.6,.2,1);
+            border: 1px solid rgba(160, 80, 255, 0.1);
+        }
+
+        .step:hover {
+            transform: translateY(-4px);
+            background: rgba(160, 80, 255, 0.07);
+            border-color: rgba(160, 80, 255, 0.32);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .step-number {
+            width: clamp(30px, 5vw, 38px);
+            height: clamp(30px, 5vw, 38px);
+            background: linear-gradient(135deg, #7a40c0, #4a2090);
+            border: 1px solid rgba(160, 80, 255, 0.55);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto clamp(0.3rem, 0.5vh, 0.6rem);
+            font-weight: 700;
+            color: white;
+            font-size: clamp(0.6rem, 1.2vw, 0.85rem);
+            font-family: 'Orbitron', monospace;
+            box-shadow: 0 0 16px rgba(160, 80, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 180ms cubic-bezier(.2,.6,.2,1),
+                        box-shadow 180ms cubic-bezier(.2,.6,.2,1);
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 0 26px rgba(160, 80, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .step h4 {
+            font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+            margin-bottom: clamp(0.1rem, 0.2vh, 0.3rem);
+            color: #d4c0ff;
+            font-weight: 500;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+        }
+
+        .step p {
+            font-size: clamp(0.45rem, 0.8vw, 0.6rem);
+            color: #6a5a88;
+            font-weight: 300;
+        }
+
+        .discord-invite {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(160, 80, 255, 0.06);
+            border-radius: clamp(16px, 2vw, 20px);
+            padding: clamp(0.5rem, 1vw, 1rem) clamp(0.8rem, 2vw, 1.5rem);
+            margin-top: clamp(0.6rem, 1.5vh, 1.2rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(0.5rem, 1.5vw, 1.2rem);
+            flex-wrap: wrap;
+        }
+
+        .discord-invite span {
+            color: #6a5a88;
+            font-size: clamp(0.5rem, 1vw, 0.7rem);
+            font-weight: 300;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+        }
+
+        .discord-invite .invite-code {
+            color: #a050ff;
+            font-weight: 500;
+            font-size: clamp(0.55rem, 1vw, 0.75rem);
+            word-break: break-all;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .btn-join-discord {
+            background: linear-gradient(135deg, #5865F2, #4752C4);
+            border: none;
+            padding: clamp(0.3rem, 0.8vh, 0.5rem) clamp(0.8rem, 2vw, 1.4rem);
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(4px, 0.5vw, 8px);
+            font-size: clamp(0.5rem, 1vw, 0.65rem);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+            text-transform: uppercase;
+        }
+
+        .btn-join-discord:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid rgba(160, 80, 255, 0.04);
+            padding: clamp(1rem, 3vh, 2.5rem) clamp(0.5rem, 2vw, 1.5rem);
+            margin-top: clamp(1.5rem, 5vh, 3.5rem);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            margin-bottom: clamp(0.5rem, 1vh, 1rem);
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #4a3a60;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(4px, 0.5vw, 8px);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #a050ff;
+            transform: translateY(-3px);
+            text-shadow: 0 0 20px rgba(160, 80, 255, 0.15);
+        }
+
+        .social-links span {
+            font-size: clamp(0.5rem, 1vw, 0.7rem);
+            font-weight: 300;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+        }
+
+        .copyright {
+            color: #3a2a50;
+            font-size: clamp(0.45rem, 1vw, 0.65rem);
+            line-height: 1.6;
+            font-weight: 300;
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .copyright i {
+            color: #6a5a88;
+            margin: 0 clamp(3px, 0.3vw, 6px);
+        }
+
+        .copyright small {
+            display: block;
+            opacity: 0.4;
+            font-size: clamp(0.4rem, 0.8vw, 0.55rem);
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: clamp(15px, 3vh, 30px);
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            background: rgba(6, 4, 14, 0.9);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            color: #d4c0ff;
+            padding: clamp(8px, 1.5vh, 14px) clamp(16px, 3vw, 30px);
+            border-radius: 60px;
+            z-index: 1100;
+            opacity: 0;
+            transition: all 180ms cubic-bezier(.2,.6,.2,1);
+            font-weight: 500;
+            pointer-events: none;
+            border: 1px solid rgba(160, 80, 255, 0.1);
+            font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: clamp(0.5px, 0.2vw, 1px);
+            max-width: 90%;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        @media (max-width: 500px) {
+            .toast-msg {
+                white-space: normal;
+                max-width: 92%;
+                font-size: 0.6rem;
+                padding: 8px 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.4rem;
+                padding: 0.4rem 0.5rem;
+            }
+            .nav-links {
+                gap: 0.6rem;
+            }
+            .nav-links a {
+                font-size: 0.6rem;
+            }
+            .nav-search {
+                width: 100%;
+                min-width: unset;
+            }
+            .nav-search input {
+                width: 100%;
+                min-width: unset;
+            }
+            .social-links span {
+                display: none;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+                gap: 0.8rem;
+            }
+            .info-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .info-card {
+                max-width: 100%;
+                width: 100%;
+                padding: 1rem 1.2rem;
+            }
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+            .loading-container {
+                padding: 5px;
+            }
+            .loading-logo-center {
+                width: 50px;
+                height: 50px;
+            }
+            .loading-neon-ring {
+                width: 110px;
+                height: 110px;
+            }
+            .loading-text {
+                font-size: 1.4rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .product-card {
+                padding: 0.6rem;
+                border-radius: 18px;
+            }
+            .product-img {
+                border-radius: 14px;
+            }
+            .product-card h3 {
+                font-size: 0.6rem;
+            }
+            .product-desc {
+                font-size: 0.5rem;
+            }
+            .btn-buy {
+                font-size: 0.5rem;
+                padding: 0.3rem;
+            }
+            .filter-btn {
+                font-size: 0.45rem;
+                padding: 0.2rem 0.6rem;
+            }
+            .filter-group {
+                gap: 0.3rem;
+            }
+            .steps {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem;
+            }
+            .step {
+                padding: 0.4rem;
+            }
+            .step-number {
+                width: 24px;
+                height: 24px;
+                font-size: 0.5rem;
+            }
+            .step h4 {
+                font-size: 0.5rem;
+            }
+            .step p {
+                font-size: 0.4rem;
+            }
+            .donation-sub span {
+                font-size: 0.4rem;
+                padding: 2px 6px;
+            }
+            .btn-donate-sociabuzz {
+                font-size: 0.5rem;
+                padding: 0.4rem 1rem;
+            }
+            .action-block {
+                padding: 0.8rem;
+            }
+            .action-block h2 {
+                font-size: 0.9rem;
+            }
+            .action-block p {
+                font-size: 0.55rem;
+            }
+            .btn-member {
+                font-size: 0.55rem;
+                padding: 0.4rem 1rem;
+            }
+            .hero {
+                padding: 1rem 0.6rem;
+                border-radius: 18px;
+            }
+            .hero h2 {
+                font-size: 1rem;
+            }
+            .hero p {
+                font-size: 0.5rem;
+            }
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            .logo p {
+                font-size: 0.45rem;
+                letter-spacing: 3px;
+            }
+            .tagline {
+                font-size: 0.4rem;
+                padding: 0.15rem 0.6rem;
+            }
+            .section-title {
+                font-size: 0.8rem;
+            }
+            .section-title::before,
+            .section-title::after {
+                font-size: 0.5rem;
+                margin: 0 4px;
+            }
+            .discord-invite {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+            /* LOADING FIX UNTUK HP */
+            .loading-logo-center {
+                width: 45px !important;
+                height: 45px !important;
+            }
+            .loading-neon-ring {
+                width: 100px !important;
+                height: 100px !important;
+            }
+            .loading-text {
+                font-size: 1.2rem !important;
+                letter-spacing: 2px !important;
+            }
+            .loading-percent {
+                font-size: 0.6rem !important;
+            }
+            .loading-tagline {
+                font-size: 0.4rem !important;
+            }
+            .loading-bar-cyber {
+                width: 180px !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem;
+            }
+            .product-card {
+                padding: 0.4rem;
+                border-radius: 14px;
+            }
+            .product-img {
+                border-radius: 10px;
+            }
+            .product-card h3 {
+                font-size: 0.5rem;
+            }
+            .btn-buy {
+                font-size: 0.4rem;
+                padding: 0.2rem;
+                gap: 3px;
+            }
+            .filter-btn {
+                font-size: 0.4rem;
+                padding: 0.15rem 0.4rem;
+            }
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            .steps {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.3rem;
+            }
+            .step {
+                padding: 0.3rem;
+            }
+            .step-number {
+                width: 20px;
+                height: 20px;
+                font-size: 0.4rem;
+            }
+            .step h4 {
+                font-size: 0.45rem;
+            }
+            .step p {
+                font-size: 0.35rem;
+            }
+            .loading-logo-center {
+                width: 38px !important;
+                height: 38px !important;
+            }
+            .loading-neon-ring {
+                width: 85px !important;
+                height: 85px !important;
+            }
+            .loading-text {
+                font-size: 1rem !important;
+                letter-spacing: 1px !important;
+            }
+            .loading-bar-cyber {
+                width: 150px !important;
+            }
+            .loading-percent {
+                font-size: 0.5rem !important;
+            }
+        }
+
+        /* ===== REVEAL HALUS SAAT SCROLL ===== */
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal.will-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 520ms cubic-bezier(.2, .6, .2, 1), transform 520ms cubic-bezier(.2, .6, .2, 1);
+        }
+
+        .reveal.will-reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ===== FOCUS & REDUCED MOTION ===== */
+        :focus-visible {
+            outline: 2px solid #a050ff;
+            outline-offset: 3px;
+            border-radius: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <a class="skip-link" href="#main">Lewati ke konten</a>
+    <!-- ===== NEON BACKGROUND ===== -->
+    <div class="cyber-grid">
+        <div class="grid-line h" style="top:10%; animation-delay:0s;"></div>
+        <div class="grid-line h" style="top:30%; animation-delay:4s;"></div>
+        <div class="grid-line h" style="top:50%; animation-delay:8s;"></div>
+        <div class="grid-line h" style="top:70%; animation-delay:12s;"></div>
+        <div class="grid-line h" style="top:90%; animation-delay:16s;"></div>
+        <div class="grid-line v" style="left:15%; animation-delay:2s;"></div>
+        <div class="grid-line v" style="left:35%; animation-delay:6s;"></div>
+        <div class="grid-line v" style="left:55%; animation-delay:10s;"></div>
+        <div class="grid-line v" style="left:75%; animation-delay:14s;"></div>
+        <div class="grid-line v" style="left:90%; animation-delay:18s;"></div>
+    </div>
+    <div class="neon-orb purple"></div>
+    <div class="neon-orb blue"></div>
+    <div class="neon-orb pink"></div>
+    <div class="scanlines"></div>
+    <div class="glow-overlay"></div>
 
-    <!-- ===== LOADER ===== -->
-    <div class="loader" id="loadingScreen" aria-hidden="true">
-        <div class="loader-inner">
-            <div class="loader-name">Utara Garage</div>
-            <div class="loader-track"><div class="loader-bar" id="loaderBar"></div></div>
-            <div class="loader-status" id="loaderStatus">Menyiapkan katalog 0%</div>
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-container">
+            <div class="loading-neon-ring">
+                <svg viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#a050ff"/>
+                            <stop offset="50%" stop-color="#00b8ff"/>
+                            <stop offset="100%" stop-color="#ff40a0"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="ring-bg" cx="50" cy="50" r="45"/>
+                    <circle class="ring-neon" cx="50" cy="50" r="45"/>
+                </svg>
+                <div class="loading-logo-center">
+                    <img src="logo.png" alt="UTARA GARAGE" onerror="this.src='https://placehold.co/80x80/6a40b0/a050ff?text=UG'">
+                </div>
+            </div>
+            
+            <!-- TULISAN UTARA GARAGE - DIPERBESAR DAN JELAS -->
+            <div class="loading-text">
+                <span style="--i:0">U</span>
+                <span style="--i:1">T</span>
+                <span style="--i:2">A</span>
+                <span style="--i:3">R</span>
+                <span style="--i:4">A</span>
+                <span style="--i:5"> </span>
+                <span style="--i:6">G</span>
+                <span style="--i:7">A</span>
+                <span style="--i:8">R</span>
+                <span style="--i:9">A</span>
+                <span style="--i:10">G</span>
+                <span style="--i:11">E</span>
+            </div>
+            
+            <div class="loading-bar-cyber">
+                <div class="loading-progress-cyber"></div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">✦ LOADING 0% ✦</div>
+            <div class="loading-tagline">✦ CYBER COLLECTION • NEON DREAM ✦</div>
         </div>
     </div>
 
-    <!-- ===== HEADER ===== -->
-    <header class="site-header">
-        <div class="wrap">
-            <a class="brand" href="index.html">
-                <span class="brand-mark" aria-hidden="true">UG</span>
-                <span class="brand-name">Utara Garage</span>
-            </a>
-
-            <nav class="site-nav" aria-label="Navigasi utama">
-                <ul>
-                    <li><a href="#home" aria-current="page">Beranda</a></li>
-                    <li><a href="#koleksi">Koleksi</a></li>
-                    <li><a href="#cara-beli">Cara beli</a></li>
-                    <li><a href="#komunitas">Komunitas</a></li>
-                </ul>
-            </nav>
-
-            <form class="search" role="search" id="searchForm">
-                <label class="sr-only" for="searchInput">Cari produk</label>
-                <input type="search" id="searchInput" placeholder="Cari produk…" autocomplete="off">
-                <button type="submit" aria-label="Cari produk">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                </button>
-            </form>
+    <!-- ===== NAVBAR ===== -->
+    <div class="top-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>✦ UTARA GARAGE ✦</h2>
+            </div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('home')">HOME</a>
+                <a onclick="scrollToSection('shop')">SHOP</a>
+                <a onclick="scrollToSection('info')">INFO</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Cari produk...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
         </div>
-    </header>
+    </div>
 
-    <main id="main" class="wrap">
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+        <div class="brand" id="home">
+            <div class="logo">
+                <h1>UTARA GARAGE</h1>
+                <p>✦ CYBER COLLECTION • NEON DREAM ✦</p>
+            </div>
+            <div class="tagline">
+                <i class="fas fa-bolt"></i> NEON AESTHETIC <i class="fas fa-circle"></i> CYBER VIBE
+            </div>
+        </div>
 
-        <!-- ===== HERO ===== -->
-        <section class="hero" id="home">
-            <div>
-                <p class="eyebrow">Utara Garage — Katalog Roblox</p>
-                <h1>Koleksi balap yang kami desain sendiri, dijual langsung di Roblox.</h1>
-                <p class="lede">
-                    Lima item aktif: baju, jaket, dan celana. Pilih produk, halaman katalog
-                    Roblox terbuka, bayar pakai Robux. Tidak ada formulir, tidak ada antrean.
-                </p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="#koleksi">
-                        Lihat koleksi <i class="fas fa-arrow-down i-arrow" aria-hidden="true"></i>
+        <div id="actionBlock" class="action-block"></div>
+
+        <div class="hero">
+            <h2>UTARA GARAGE COLLECTION</h2>
+            <p>CYBER PURPLE EDITION ✦ LIMITED RELEASE</p>
+        </div>
+
+        <div class="filter-group" id="shop">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="shirt">SHIRT</button>
+            <button class="filter-btn" data-filter="jacket">JACKET</button>
+            <button class="filter-btn" data-filter="trousers">TROUSERS</button>
+        </div>
+
+        <div class="products-grid reveal" id="productGrid"></div>
+
+        <div class="donation-section reveal">
+            <div class="donation-wrapper">
+                <div class="donation-header">
+                    <div class="donation-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>✦ SUPPORT OUR DREAM ✦</h3>
+                    <div class="donation-sub">
+                        <span><i class="fas fa-gem"></i> Donasi</span>
+                        <span><i class="fas fa-crown"></i> Dukungan Kreator</span>
+                        <span><i class="fas fa-moon"></i> Bantu Kami Berkarya</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 0.5rem;">
+                    <a href="https://sociabuzz.com/utara_garage/tribe" target="_blank" class="btn-donate-sociabuzz">
+                        <i class="fas fa-heart"></i> DONASI VIA SOCIABUZZ
+                        <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a class="btn btn-ghost" href="https://discord.gg/Zs4KWE8mN" target="_blank" rel="noopener">
-                        Gabung Discord <i class="fab fa-discord" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-
-            <dl class="hero-meta">
-                <div><dt>Item aktif</dt><dd id="metaCount">5 produk</dd></div>
-                <div><dt>Kategori</dt><dd>Baju, Jaket, Celana</dd></div>
-                <div><dt>Tempat beli</dt><dd>Katalog Roblox</dd></div>
-                <div><dt>Pengumuman</dt><dd>Discord server</dd></div>
-            </dl>
-        </section>
-
-        <!-- ===== KOLEKSI ===== -->
-        <section class="section" id="koleksi">
-            <div class="section-head">
-                <div>
-                    <p class="section-index">01 — Koleksi</p>
-                    <h2>Yang sedang dijual</h2>
-                </div>
-                <p class="section-note">Klik salah satu produk untuk membuka halaman katalognya di Roblox.</p>
-            </div>
-
-            <div class="filter-group" id="filterGroup" role="group" aria-label="Filter kategori">
-                <button class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
-                <button class="filter-btn" data-filter="shirt" aria-pressed="false">Baju</button>
-                <button class="filter-btn" data-filter="jacket" aria-pressed="false">Jaket</button>
-                <button class="filter-btn" data-filter="trousers" aria-pressed="false">Celana</button>
-            </div>
-
-            <div class="products" id="productGrid" aria-live="polite"></div>
-        </section>
-
-        <!-- ===== CARA BELI ===== -->
-        <section class="section" id="cara-beli">
-            <div class="steps-layout">
-                <div class="steps-intro">
-                    <p class="section-index">02 — Cara beli</p>
-                    <h2>Empat langkah, selesai di dalam Roblox</h2>
-                    <p>Semua transaksi diproses oleh Roblox. Kami tidak pernah meminta data login atau pembayaran lewat chat.</p>
-                    <p class="invite">
-                        Ada yang mau ditanyakan? Chat di Discord:
-                        <a href="https://discord.gg/Zs4KWE8mN" target="_blank" rel="noopener">discord.gg/Zs4KWE8mN</a>
-                    </p>
-                </div>
-
-                <ol class="step-list">
-                    <li>
-                        <span class="step-num">01</span>
-                        <div>
-                            <h3>Pilih produknya</h3>
-                            <p>Klik kartu produk di atas. Halaman katalog Roblox akan terbuka di tab baru.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="step-num">02</span>
-                        <div>
-                            <h3>Cek detailnya</h3>
-                            <p>Lihat harga, pratinjau dikenakan di avatar, dan pastikan itemnya sesuai.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="step-num">03</span>
-                        <div>
-                            <h3>Bayar pakai Robux</h3>
-                            <p>Gunakan saldo Robux atau metode pembayaran yang tersedia di akun Roblox Anda.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="step-num">04</span>
-                        <div>
-                            <h3>Pakai di avatar</h3>
-                            <p>Item masuk ke inventory dan langsung bisa dipakai di game mana pun.</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ===== KOMUNITAS ===== -->
-        <section class="section" id="komunitas">
-            <div class="section-head">
-                <div>
-                    <p class="section-index">03 — Komunitas</p>
-                    <h2>Orang-orang di balik koleksi ini</h2>
-                </div>
-                <p class="section-note">Rilis baru dan restock diumumkan di Discord lebih dulu.</p>
-            </div>
-
-            <div class="bento">
-                <article class="panel">
-                    <p class="eyebrow">Discord</p>
-                    <h3>Masuk ke server Utara Garage</h3>
-                    <p>
-                        Di sini pengumuman rilis, obrolan soal desain, dan tempat melaporkan
-                        masalah pembelian. Gratis, dan tidak wajib membeli apa pun.
-                    </p>
-                    <a class="btn btn-primary" href="https://discord.gg/Zs4KWE8mN" target="_blank" rel="noopener">
-                        Gabung Discord <i class="fab fa-discord" aria-hidden="true"></i>
-                    </a>
-                </article>
-
-                <div class="bento-col">
-                    <a class="row-link" href="admin.html">
-                        <span>
-                            <strong>Tim &amp; admin</strong>
-                            <span>Kenali yang mengelola dan merilis koleksi</span>
-                        </span>
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    <a class="row-link" href="member.html">
-                        <span>
-                            <strong>Galeri foto</strong>
-                            <span>Dokumentasi pemakaian item di dalam game</span>
-                        </span>
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== DONASI ===== -->
-        <section class="section">
-            <div class="band">
-                <div>
-                    <h2>Bantu biaya desain berikutnya</h2>
-                    <p>
-                        Donasi dipakai untuk aset gambar, font, dan biaya hosting situs ini.
-                        Opsional — tidak ada produk yang dikunci di balik donasi.
-                    </p>
-                    <p class="band-note">Anda akan diarahkan ke halaman pembayaran Sociabuzz.</p>
-                </div>
-                <a class="btn btn-ghost" href="https://sociabuzz.com/utara_garage/tribe" target="_blank" rel="noopener">
-                    Donasi via Sociabuzz <i class="fas fa-arrow-up-right-from-square i-arrow" aria-hidden="true"></i>
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="site-footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a class="brand" href="index.html">
-                        <span class="brand-mark" aria-hidden="true">UG</span>
-                        <span class="brand-name">Utara Garage</span>
-                    </a>
-                    <p>Koleksi baju balap Roblox yang dirancang dan dirilis oleh komunitas kami.</p>
-                </div>
-
-                <div>
-                    <p class="footer-title">Halaman</p>
-                    <ul class="footer-links">
-                        <li><a href="#koleksi">Koleksi</a></li>
-                        <li><a href="#cara-beli">Cara beli</a></li>
-                        <li><a href="admin.html">Tim &amp; admin</a></li>
-                        <li><a href="member.html">Galeri foto</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <p class="footer-title">Kontak</p>
-                    <div class="social">
-                        <a href="https://whatsapp.com/channel/0029VbCEmlcL2ATqlP5QNf2S" target="_blank" rel="noopener">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
-                        </a>
-                        <a href="https://tiktok.com/@utara_garage" target="_blank" rel="noopener">
-                            <i class="fab fa-tiktok" aria-hidden="true"></i> TikTok
-                        </a>
-                        <a href="https://discord.gg/Zs4KWE8mN" target="_blank" rel="noopener">
-                            <i class="fab fa-discord" aria-hidden="true"></i> Discord
-                        </a>
+                    <div class="donation-note">
+                        <i class="fas fa-lock"></i> Aman & Terpercaya
+                        <i class="fas fa-gift"></i> Setiap donasi mendukung pengembangan koleksi
+                        <i class="fas fa-coffee"></i> Terima kasih untuk supportnya!
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="footer-bottom">
-                <span>© 2026 Utara Garage. Semua hak dilindungi.</span>
-                <span>Situs katalog — pembayaran diproses Roblox</span>
+        <div id="info" class="reveal">
+            <div class="section-title">⌇ COMMUNITY ⌇</div>
+            <div class="info-buttons">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>ADMIN TEAM</h3>
+                    <p>Kenali para admin dan crew di balik UTARA GARAGE</p>
+                    <a href="admin.html" class="btn-info">
+                        <i class="fas fa-arrow-right"></i> VIEW ADMIN
+                    </a>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-images"></i></div>
+                    <h3>UG GALLERY</h3>
+                    <p>Lihat koleksi foto estetik UTARA GARAGE</p>
+                    <a href="member.html" class="btn-info">
+                        <i class="fas fa-arrow-right"></i> VIEW GALLERY
+                    </a>
+                </div>
             </div>
+        </div>
+
+        <div id="tutorialSection" class="reveal">
+            <div class="tutorial-box" id="tutorialBox"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://whatsapp.com/channel/0029VbCEmlcL2ATqlP5QNf2S" target="_blank">
+                <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+            </a>
+            <a href="https://tiktok.com/@utara_garage" target="_blank">
+                <i class="fab fa-tiktok"></i><span>TikTok</span>
+            </a>
+            <a href="https://discord.gg/Zs4KWE8mN" target="_blank">
+                <i class="fab fa-discord"></i><span>Discord</span>
+            </a>
+        </div>
+        <div class="copyright">
+            <i class="fas fa-bolt"></i> UTARA GARAGE • CYBER COLLECTION • NEON DREAM
+            <small>© 2026 Utara Garage - All Rights Reserved</small>
         </div>
     </footer>
 
-    <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+    <div id="toastMsg" class="toast-msg"></div>
 
     <script src="config.js"></script>
     <script>
-        // ===== 1. LOADER =====
-        (function () {
-            const screen = document.getElementById('loadingScreen');
-            const bar = document.getElementById('loaderBar');
-            const status = document.getElementById('loaderStatus');
-            if (!screen) return;
+        // ========================================
+        // 1. LOADING SCREEN
+        // ========================================
+        let loadingProgress = 0;
+        const percentElement = document.getElementById('loadingPercent');
+        const loadingInterval = setInterval(() => {
+            // cepat di awal, melambat mendekati 100% supaya terasa halus
+            const step = Math.max(2, Math.round((100 - loadingProgress) * 0.2));
+            loadingProgress = Math.min(100, loadingProgress + step);
+            if (percentElement) percentElement.textContent = `✦ LOADING ${loadingProgress}% ✦`;
+            if (loadingProgress >= 100) clearInterval(loadingInterval);
+        }, 70);
 
-            let progress = 0;
-            let finished = false;
-            const timer = setInterval(function () {
-                progress = Math.min(100, progress + Math.random() * 22 + 10);
-                bar.style.width = progress + '%';
-                status.textContent = 'Menyiapkan katalog ' + Math.round(progress) + '%';
-                if (progress >= 100) clearInterval(timer);
-            }, 90);
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const ls = document.getElementById('loadingScreen');
+                if (ls) {
+                    ls.classList.add('hide');
+                    setTimeout(function() {
+                        ls.style.display = 'none';
+                    }, 700);
+                }
+            }, 1400);
+        });
 
-            function hide() {
-                if (finished) return;
-                finished = true;
-                clearInterval(timer);
-                bar.style.width = '100%';
-                status.textContent = 'Siap';
-                setTimeout(function () {
-                    screen.classList.add('is-hidden');
-                    setTimeout(function () { screen.remove(); }, 350);
-                }, 250);
-            }
-
-            window.addEventListener('load', hide);
-            setTimeout(hide, 2500); // jaring pengaman bila load lambat
-        })();
-
-        // ===== 2. MODE MAINTENANCE =====
+        // ========================================
+        // 2. CONFIG CHECK
+        // ========================================
         if (typeof CONFIG !== 'undefined' && CONFIG.maintenance_mode === true) {
-            window.location.replace('maintenance.html');
+            window.location.href = 'maintenance.html';
         }
 
-        // ===== 3. PRODUK =====
-        const CATEGORY_LABEL = { shirt: 'Baju', jacket: 'Jaket', trousers: 'Celana' };
-        const PLACEHOLDER = 'https://placehold.co/800x600/0c0918/857ea6?text=Foto+produk';
+        // ========================================
+        // 3. RENDER ACTION BLOCK
+        // ========================================
+        function renderActionBlock() {
+            const ab = document.getElementById('actionBlock');
+            if (!ab) return;
+            ab.innerHTML = `
+                <div class="action-logo">
+                    <img src="logo.png" alt="UG" onerror="this.src='https://placehold.co/100x100/6a40b0/a050ff?text=UG'">
+                </div>
+                <h2>✦ DREAM REGISTRY ✦</h2>
+                <p>Bergabunglah menjadi member resmi UTARA GARAGE melalui Discord</p>
+                <a href="https://discord.gg/Zs4KWE8mN" target="_blank" class="btn-member">
+                    <i class="fab fa-discord"></i> GABUNG KE DISCORD
+                </a>
+                <div style="margin-top:0.6rem; font-size:clamp(0.4rem,1vw,0.55rem); color:#4a3a60; letter-spacing:2px; font-family:'Orbitron',monospace; text-transform:uppercase;">
+                    <i class="fas fa-shield-alt"></i> Bergabung dengan server Discord kami
+                </div>
+            `;
+        }
 
+        // ========================================
+        // 4. RENDER TUTORIAL
+        // ========================================
+        function renderTutorial() {
+            const tb = document.getElementById('tutorialBox');
+            if (!tb) return;
+            tb.innerHTML = `
+                <div style="text-align:center;">
+                    <i class="fab fa-discord" style="font-size:clamp(1.5rem,4vw,2.5rem); color:#5865F2;"></i>
+                    <h3 style="margin-top:0.5rem; color:#d4c0ff; font-weight:600; font-family:'Orbitron',monospace; letter-spacing:2px; font-size:clamp(0.8rem,2vw,1.2rem);">📖 BERGABUNG DENGAN DISCORD</h3>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Klik Tombol</h4>
+                        <p>Klik tombol GABUNG KE DISCORD di atas</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Login Discord</h4>
+                        <p>Login dengan akun Discord Anda</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Join Server</h4>
+                        <p>Klik "Gabung Server" di Discord</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Selamat!</h4>
+                        <p>Anda resmi menjadi member UTARA GARAGE</p>
+                    </div>
+                </div>
+                <div class="discord-invite">
+                    <span><i class="fas fa-link"></i> Link Invite:</span>
+                    <span class="invite-code">https://discord.gg/Zs4KWE8mN</span>
+                    <a href="https://discord.gg/Zs4KWE8mN" target="_blank" class="btn-join-discord">
+                        <i class="fab fa-discord"></i> JOIN
+                    </a>
+                </div>
+            `;
+        }
+
+        // ========================================
+        // 5. PRODUCTS
+        // ========================================
         let products = [];
-        let currentFilter = 'all';
-        let searchQuery = '';
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str).replace(/[&<>"]/g, function (m) {
-                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
-            });
-        }
-
-        function emptyState(icon, text) {
-            return '<div class="empty"><i class="fas ' + icon + '" aria-hidden="true"></i><p>' + text + '</p></div>';
-        }
+        let currentFilter = "all";
+        let searchQuery = "";
 
         function loadProducts() {
             if (typeof PRODUCTS_DATA !== 'undefined' && PRODUCTS_DATA.length) {
-                products = PRODUCTS_DATA.slice();
+                products = JSON.parse(JSON.stringify(PRODUCTS_DATA));
+                renderProducts();
+            } else {
+                const grid = document.getElementById('productGrid');
+                if (grid) {
+                    grid.innerHTML = `
+                        <div style="text-align:center;padding:clamp(2rem,5vh,4rem);color:#4a3a60;grid-column:1/-1;background:rgba(255,255,255,0.02);border-radius:40px;border:1px solid rgba(160,80,255,0.06);font-family:'Orbitron',monospace;letter-spacing:2px;">
+                            <i class="fas fa-box-open" style="font-size:clamp(2rem,5vw,3.5rem);color:#a050ff;display:block;margin-bottom:1rem;"></i>
+                            <p style="font-size:clamp(0.7rem,1.5vw,1rem);">✨ Produk akan segera hadir ✨</p>
+                        </div>
+                    `;
+                }
             }
-            renderProducts();
         }
 
         function renderProducts() {
             const grid = document.getElementById('productGrid');
             if (!grid) return;
-
-            const query = searchQuery.trim().toLowerCase();
-            const filtered = products.filter(function (p) {
-                const byCategory = currentFilter === 'all' || p.category === currentFilter;
-                const bySearch = !query || (p.name + ' ' + (p.description || '')).toLowerCase().includes(query);
-                return byCategory && bySearch;
-            });
-
-            if (!filtered.length) {
-                grid.innerHTML = emptyState('fa-box-open',
-                    products.length ? 'Tidak ada produk yang cocok. Coba kategori atau kata kunci lain.'
-                                    : 'Belum ada produk. Koleksi pertama akan muncul di sini.');
+            if (!products || !products.length) {
+                grid.innerHTML = `
+                    <div style="text-align:center;padding:clamp(2rem,5vh,4rem);color:#4a3a60;grid-column:1/-1;background:rgba(255,255,255,0.02);border-radius:40px;border:1px solid rgba(160,80,255,0.06);font-family:'Orbitron',monospace;letter-spacing:2px;">
+                        <i class="fas fa-search" style="font-size:clamp(2rem,5vw,3.5rem);color:#a050ff;display:block;margin-bottom:1rem;"></i>
+                        <p style="font-size:clamp(0.7rem,1.5vw,1rem);">✨ Tidak ada produk ditemukan ✨</p>
+                    </div>
+                `;
                 return;
             }
-
-            grid.innerHTML = filtered.map(function (p, idx) {
-                const featured = filtered.length > 1 && idx === 0;
-                const label = CATEGORY_LABEL[p.category] || p.category || 'Produk';
-                const number = String(idx + 1).padStart(2, '0');
-                const name = escapeHtml(p.name);
-                const desc = escapeHtml(p.description || p.name);
-                const img = escapeHtml(p.image || PLACEHOLDER);
-
-                return '' +
-                    '<article class="product' + (featured ? ' product--featured' : '') + '">' +
-                        '<div class="product-media">' +
-                            '<img src="' + img + '" alt="Foto produk ' + name + ' di katalog Roblox" loading="lazy" ' +
-                                 'onerror="this.onerror=null;this.src=\'' + PLACEHOLDER + '\'">' +
-                        '</div>' +
-                        '<div class="product-body">' +
-                            '<div class="product-meta"><span>' + escapeHtml(label) + '</span><span>' + number + '</span></div>' +
-                            '<h3>' + name + '</h3>' +
-                            '<p>' + desc + '</p>' +
-                            '<button class="product-link" type="button" data-id="' + p.id + '">' +
-                                'Buka di Roblox <i class="fas fa-arrow-right" aria-hidden="true"></i>' +
-                            '</button>' +
-                        '</div>' +
-                    '</article>';
-            }).join('');
+            let filtered = products.filter(p =>
+                (currentFilter === "all" || p.category === currentFilter) &&
+                (!searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+            );
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align:center;padding:clamp(2rem,5vh,4rem);color:#4a3a60;grid-column:1/-1;background:rgba(255,255,255,0.02);border-radius:40px;border:1px solid rgba(160,80,255,0.06);font-family:'Orbitron',monospace;letter-spacing:2px;">
+                        <i class="fas fa-search" style="font-size:clamp(2rem,5vw,3.5rem);color:#a050ff;display:block;margin-bottom:1rem;"></i>
+                        <p style="font-size:clamp(0.7rem,1.5vw,1rem);">✨ Tidak ada produk ditemukan ✨</p>
+                    </div>
+                `;
+                return;
+            }
+            const LABEL = { shirt: 'BAJU', jacket: 'JAKET', trousers: 'CELANA' };
+            grid.innerHTML = filtered.map((p, idx) => `
+                <div class="product-card" style="animation-delay: ${idx * 0.05}s">
+                    <div class="product-img">
+                        <img src="${p.image}" loading="lazy"
+                             alt="${escapeHtml(p.name)} — foto koleksi UTARA GARAGE di katalog Roblox"
+                             onerror="this.onerror=null;this.src='https://placehold.co/420x420/1a1030/a050ff?text=UG'">
+                    </div>
+                    <div class="product-tag">
+                        <span>${LABEL[p.category] || 'PRODUK'}</span>
+                        <b>${String(idx + 1).padStart(2, '0')}</b>
+                    </div>
+                    <h3>${escapeHtml(p.name)}</h3>
+                    <div class="product-desc">${escapeHtml(p.description || p.name)}</div>
+                    <button class="btn-buy" onclick="buyNow(${p.id})">
+                        BELI <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            `).join('');
         }
 
-        function buyNow(id) {
-            const item = products.find(function (p) { return p.id === id; });
-            if (!item) return showToast('Produk tidak ditemukan.');
-            if (item.link && item.link !== '#') {
-                window.open(item.link, '_blank', 'noopener');
-                showToast('Membuka "' + item.name + '" di Roblox.');
+        window.buyNow = function(id) {
+            const p = products.find(p => p.id === id);
+            if (!p) return showToast('Produk tidak ditemukan!');
+            if (p.link && p.link !== '#') {
+                window.open(p.link, '_blank');
+                showToast(`✨ Membuka ${p.name} di Roblox ✨`);
             } else {
-                showToast('Link produk ini belum tersedia.');
+                showToast('Link produk tidak tersedia!');
+            }
+        };
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        document.getElementById('searchBtn')?.addEventListener('click', function() {
+            searchQuery = document.getElementById('searchInput').value;
+            renderProducts();
+        });
+
+        document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchQuery = this.value;
+                renderProducts();
+            }
+        });
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str).replace(/[&<>"]/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            if (toast) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
             }
         }
 
-        document.getElementById('productGrid').addEventListener('click', function (e) {
-            const btn = e.target.closest('.product-link');
-            if (btn) buyNow(Number(btn.dataset.id));
-        });
+        window.scrollToSection = function(section) {
+            const el = document.getElementById(section);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        };
 
-        // ===== 4. FILTER & PENCARIAN =====
-        document.getElementById('filterGroup').addEventListener('click', function (e) {
-            const btn = e.target.closest('.filter-btn');
-            if (!btn) return;
-            document.querySelectorAll('.filter-btn').forEach(function (b) {
-                b.setAttribute('aria-pressed', String(b === btn));
-            });
-            currentFilter = btn.dataset.filter;
-            renderProducts();
-        });
+        // ========================================
+        // 6. EFEK: PARALLAX ORB + REVEAL SAAT SCROLL
+        // ========================================
+        (function () {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-        const searchInput = document.getElementById('searchInput');
-        searchInput.addEventListener('input', function () {
-            searchQuery = this.value;
-            renderProducts();
-        });
+            // Orb bergerak pelan mengikuti kursor (desktop saja)
+            if (!reduceMotion && finePointer) {
+                const orbs = document.querySelectorAll('.neon-orb');
+                window.addEventListener('mousemove', function (e) {
+                    const x = e.clientX / window.innerWidth - 0.5;
+                    const y = e.clientY / window.innerHeight - 0.5;
+                    orbs.forEach(function (orb, i) {
+                        const depth = (i + 1) * 14;
+                        orb.style.setProperty('--px', (x * depth).toFixed(1) + 'px');
+                        orb.style.setProperty('--py', (y * depth).toFixed(1) + 'px');
+                    });
+                }, { passive: true });
+            }
 
-        document.getElementById('searchForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            searchQuery = searchInput.value;
-            renderProducts();
-            document.getElementById('koleksi').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+            // Konten di bawah layar muncul perlahan saat di-scroll
+            if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-        // ===== 5. TOAST =====
-        let toastTimer;
-        function showToast(message) {
-            const toast = document.getElementById('toastMsg');
-            if (!toast) return;
-            toast.textContent = message;
-            toast.classList.add('is-visible');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () {
-                toast.classList.remove('is-visible');
-            }, 3000);
-        }
+            const targets = Array.from(document.querySelectorAll('.reveal'));
+            if (!targets.length) return;
 
-        // ===== 6. NAVIGASI AKTIF =====
-        const sections = ['home', 'koleksi', 'cara-beli', 'komunitas'];
-        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-
-        function setActive(id) {
-            navLinks.forEach(function (link) {
-                const match = link.getAttribute('href') === '#' + id;
-                if (match) link.setAttribute('aria-current', 'page');
-                else link.removeAttribute('aria-current');
-            });
-        }
-
-        if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
-                    if (entry.isIntersecting) setActive(entry.target.id);
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
                 });
-            }, { rootMargin: '-45% 0px -50% 0px' });
+            }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
 
-            sections.forEach(function (id) {
-                const el = document.getElementById(id);
-                if (el) observer.observe(el);
+            targets.forEach(function (el, i) {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+                el.classList.add('will-reveal');
+                el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+                observer.observe(el);
             });
-        }
+        })();
 
-        // ===== MULAI =====
-        loadProducts();
-        document.getElementById('metaCount').textContent = products.length + ' produk';
+        renderActionBlock();
+        renderTutorial();
+        setTimeout(() => loadProducts(), 100);
     </script>
 </body>
 </html>
